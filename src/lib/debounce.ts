@@ -1,3 +1,9 @@
+export interface Debounced<Args extends unknown[]> {
+  (...args: Args): void;
+  /** Drop the pending call, if any. */
+  cancel(): void;
+}
+
 /**
  * Returns a debounced version of `fn` that delays invocation until `delayMs`
  * have elapsed since the last call. Trailing-edge only.
@@ -5,12 +11,22 @@
 export function debounce<Args extends unknown[]>(
   fn: (...args: Args) => void,
   delayMs: number,
-): (...args: Args) => void {
+): Debounced<Args> {
   let timer: ReturnType<typeof setTimeout> | undefined;
-  return (...args: Args) => {
+  const debounced = (...args: Args) => {
     if (timer !== undefined) {
       clearTimeout(timer);
     }
-    timer = setTimeout(() => fn(...args), delayMs);
+    timer = setTimeout(() => {
+      timer = undefined;
+      fn(...args);
+    }, delayMs);
   };
+  debounced.cancel = () => {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      timer = undefined;
+    }
+  };
+  return debounced;
 }

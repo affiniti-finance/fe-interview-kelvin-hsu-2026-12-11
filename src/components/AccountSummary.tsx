@@ -1,4 +1,4 @@
-import { computeBalanceCents } from '../lib/balance';
+import { computeBalanceCents, computePendingAuthCents } from '../lib/balance';
 import { formatCents } from '../lib/money';
 import type { Transaction } from '../types';
 
@@ -8,20 +8,21 @@ interface AccountSummaryProps {
 
 export function AccountSummary({ transactions }: AccountSummaryProps) {
   const balanceCents = computeBalanceCents(transactions);
-
-  const pendingAuthCents = transactions
-    .filter((t) => t.status === 'pending' && t.amountCents < 0)
-    .reduce((sum, t) => sum + Math.abs(t.amountCents), 0);
+  const pendingAuthCents = computePendingAuthCents(transactions);
 
   return (
     <section className="account-summary" aria-label="Account summary">
       <div className="summary-card">
         <span className="summary-label">Current balance</span>
-        <span className="summary-value">{formatCents(balanceCents)}</span>
+        <span className="summary-value" data-testid="balance">
+          {formatCents(balanceCents)}
+        </span>
       </div>
       <div className="summary-card">
         <span className="summary-label">Pending authorizations</span>
-        <span className="summary-value">{formatCents(pendingAuthCents)}</span>
+        <span className="summary-value" data-testid="pending-auth">
+          {formatCents(pendingAuthCents)}
+        </span>
       </div>
     </section>
   );

@@ -42,6 +42,7 @@ export function TransactionRow({
           {transaction.status}
         </span>
       </td>
+      <td className="txn-type">{transaction.type}</td>
       <td className="txn-date">{formatDate(transaction.createdAt)}</td>
       <td
         className={
