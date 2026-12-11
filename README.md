@@ -70,6 +70,35 @@ in how you actually work, so please **think out loud** as you go.
 
 ---
 
+## Next step (not done: ran out of time)
+
+The interview ended before this step. It is what I was about to do next.
+
+### Review the changed React components for dependency injection
+
+**Goal:** no React component should reach out to an external dependency
+directly. Every external service (for example `fetch`, the clock, id
+generation, or a data hook that wraps them) should be **passed in through
+props**. Tests can then inject a fake instance of that service for each test
+case, instead of stubbing globals.
+
+**Scope:** only the files changed between `main` and this branch
+(`git diff --name-only main...HEAD`). The components and hook in that diff:
+
+- `src/App.tsx`
+- `src/components/AccountSummary.tsx`
+- `src/components/FilterBar.tsx`
+- `src/components/TransactionDetail.tsx`
+- `src/components/TransactionForm.tsx`
+- `src/components/TransactionList.tsx`
+- `src/components/TransactionRow.tsx`
+- `src/hooks/useTransactions.ts` (the data hook `App` depends on)
+
+**Output:** a list of which components need refactoring, what external
+dependency each one uses directly, and how it should be passed in instead.
+
+---
+
 ## Domain model
 
 Each transaction (`src/types.ts`):
