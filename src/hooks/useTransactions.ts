@@ -53,7 +53,7 @@ export function useTransactions(): UseTransactions {
 
   const onSearch = (value: string) => {
     setQuery(value);
-    debouncedSearch(query);
+    debouncedSearch(value);
   };
 
   return { transactions, results, query, onSearch };
