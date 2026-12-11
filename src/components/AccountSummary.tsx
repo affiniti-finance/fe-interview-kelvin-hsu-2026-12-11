@@ -1,3 +1,4 @@
+import { computeBalanceCents } from '../lib/balance';
 import { formatCents } from '../lib/money';
 import type { Transaction } from '../types';
 
@@ -6,9 +7,7 @@ interface AccountSummaryProps {
 }
 
 export function AccountSummary({ transactions }: AccountSummaryProps) {
-  const balanceCents = transactions
-    .filter((t) => t.status === 'posted')
-    .reduce((sum, t) => sum + Math.abs(t.amountCents), 0);
+  const balanceCents = computeBalanceCents(transactions);
 
   const pendingAuthCents = transactions
     .filter((t) => t.status === 'pending' && t.amountCents < 0)
