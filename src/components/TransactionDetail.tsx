@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { formatCents } from '../lib/money';
 import type { Transaction } from '../types';
 
 interface TransactionDetailProps {
   transaction: Transaction;
   onClose: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
 }
 
 function formatDateTime(iso: string): string {
@@ -16,7 +19,11 @@ function formatDateTime(iso: string): string {
 export function TransactionDetail({
   transaction,
   onClose,
+  onEdit,
+  onDelete,
 }: TransactionDetailProps) {
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+
   return (
     <aside className="txn-detail" aria-label="Transaction detail">
       <div className="txn-detail-header">
@@ -51,6 +58,38 @@ export function TransactionDetail({
         <dt>ID</dt>
         <dd className="txn-detail-id">{transaction.id}</dd>
       </dl>
+
+      {confirmingDelete ? (
+        <div className="confirm-delete" role="alertdialog" aria-label="Confirm delete">
+          <p>Delete this transaction? This can’t be undone.</p>
+          <div className="form-actions">
+            <button type="button" className="danger-button" onClick={onDelete}>
+              Delete
+            </button>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => setConfirmingDelete(false)}
+              autoFocus
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="form-actions detail-actions">
+          <button type="button" className="secondary-button" onClick={onEdit}>
+            Edit
+          </button>
+          <button
+            type="button"
+            className="danger-link"
+            onClick={() => setConfirmingDelete(true)}
+          >
+            Delete
+          </button>
+        </div>
+      )}
     </aside>
   );
 }

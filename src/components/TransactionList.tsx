@@ -5,16 +5,19 @@ interface TransactionListProps {
   transactions: Transaction[];
   selectedId: string | null;
   onSelect: (transaction: Transaction) => void;
+  /** Shown instead of the table when `transactions` is empty. */
+  emptyMessage: string;
 }
 
 export function TransactionList({
   transactions,
   selectedId,
   onSelect,
+  emptyMessage,
 }: TransactionListProps) {
   if (transactions.length === 0) {
     return (
-      <p className="empty-state">No transactions match your search.</p>
+      <p className="empty-state">{emptyMessage}</p>
     );
   }
 
@@ -24,6 +27,7 @@ export function TransactionList({
         <tr>
           <th>Description</th>
           <th>Status</th>
+          <th>Type</th>
           <th>Date</th>
           <th className="txn-amount">Amount</th>
         </tr>
